@@ -1,0 +1,22 @@
+<div class="backdrop" (click)="onCancel()"></div>
+<dialog open>
+  <h2>Nouvelle tâche</h2>
+  <form (ngSubmit)="onSubmit()">
+    <p>
+      <label for="title">Titre</label>
+      <input type="text" id="title" name="title" [(ngModel)]="enteredTitle" />
+    </p>
+    <p>
+      <label for="summary">Résumé</label>
+      <textarea id="summary" rows="4" name="summary" [(ngModel)]="enteredSummary"></textarea>
+    </p>
+    <p>
+      <label for="due-date">Échéance</label>
+      <input type="date" id="due-date" [(ngModel)]="enteredDate" />
+    </p>
+    <p class="actions">
+      <button type="button" (click)="onCancel()">Annuler</button>
+      <button type="submit">Créer</button>
+    </p>
+  </form>
+</dialog>

@@ -1,0 +1,19 @@
+@if (isAddingTask()) {
+  <app-new-task [userId]="name()" (close)="onCloseAddTask()" />
+}
+
+<section id="tasks">
+  <header>
+    <h2>Tâches de {{ name() }}</h2>
+    <menu>
+      <button (click)="onStartAddTask()">Ajouter une tâche</button>
+    </menu>
+  </header>
+  <ul>
+    @for (task of selectedUserTasks(); track task.id) {
+      <li><app-task [task]="task" /></li>
+    } @empty {
+      <li class="empty">Aucune tâche pour le moment.</li>
+    }
+  </ul>
+</section>

@@ -14,7 +14,7 @@
   </ul>
 
   @if (selectedUser(); as user) {
-    <app-tasks [userId]="user" [name]="user.name" />
+    <app-tasks [userId]="user.id" [name]="user.name" />
   } @else {
     <p id="fallback">Sélectionnez un utilisateur pour voir ses tâches.</p>
   }

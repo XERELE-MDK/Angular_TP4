@@ -7,7 +7,7 @@ Méthode appliquée à chaque bug : **reproduire → localiser → comprendre �
 > l'enquête a été menée avec le débogueur de la console (`localStorage`, `ng.getComponent(...)`), qui donne les mêmes
 > informations que le panneau *Scope* et qu'Angular DevTools (voir les captures `captures/3-…` et `captures/4-…`).
 > L'arrêt du ticket #3 est un vrai arrêt du débogueur du navigateur, lu par programme (pas une capture de l'interface DevTools) ;
-> l'extension Angular DevTools n'a pas pu être utilisée, la console `ng.getComponent` la remplace pour le ticket #4.
+> pour le ticket #4, la capture d'Angular DevTools (Firefox) est fournie, complétée par l'équivalent console `ng.getComponent`.
 
 ## 5.1 — Tableau des messages du compilateur (4 blocs : 3 erreurs, 1 avertissement)
 
@@ -105,7 +105,9 @@ commitée) : `userId = "Fatimetou Ahmed"`, appelant `onSubmit` de `NewTask`.
   `this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));`.
 - **Prévention** : traiter l'état des signals comme immuable ; ne jamais appeler `push`/`splice`/`sort` sur `signal()`.
 
-Capture : `captures/4-ticket4-signal-vs-computed.png`.
+Captures : `captures/4b-angular-devtools-signal-tasks.png` (Angular DevTools sur `app-tasks` : `selectedUserTasks` contient
+encore 2 tâches alors que le signal `tasksService.tasks` a été vidé par les `splice`) et `captures/4-ticket4-signal-vs-computed.png`
+(même constat depuis la console).
 
 ### Bug n° 7 — Signal non appelé dans le template
 - **Ticket** : #5

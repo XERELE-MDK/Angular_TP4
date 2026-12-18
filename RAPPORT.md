@@ -6,7 +6,8 @@ Méthode appliquée à chaque bug : **reproduire → localiser → comprendre �
 > **Note sur les outils.** Les erreurs du terminal et de la console ont été lues telles quelles. Pour les tickets #3 et #4,
 > l'enquête a été menée avec le débogueur de la console (`localStorage`, `ng.getComponent(...)`), qui donne les mêmes
 > informations que le panneau *Scope* et qu'Angular DevTools (voir les captures `captures/3-…` et `captures/4-…`).
-> L'arrêt sur point d'arrêt (navigateur / VS Code) et la capture d'Angular DevTools sont à refaire à la main par l'étudiant.
+> L'arrêt du ticket #3 est un vrai arrêt du débogueur du navigateur, lu par programme (pas une capture de l'interface DevTools) ;
+> l'extension Angular DevTools n'a pas pu être utilisée, la console `ng.getComponent` la remplace pour le ticket #4.
 
 ## 5.1 — Tableau des messages du compilateur (4 blocs : 3 erreurs, 1 avertissement)
 
@@ -88,7 +89,9 @@ Capture : `captures/2-erreur-console-NG01352.png`. Les deux corrections proposé
   (`userName` / `userId`).
 
 Constat avant correction (`captures/3-ticket3-userId-dans-localStorage.png`) : la tâche stockée a `userId = "Fatimetou Ahmed"`,
-les autres `'u1'`, `'u3'`.
+les autres `'u1'`, `'u3'`. Arrêt dans `addTask` (`captures/3b-ticket3-point-arret-userId.png`) : variables et pile d'appels
+lues sur un vrai arrêt du débogueur du navigateur (instruction `debugger;` dans une copie jetable du code bogué, jamais
+commitée) : `userId = "Fatimetou Ahmed"`, appelant `onSubmit` de `NewTask`.
 
 ### Bug n° 6 — Mutation en place d'un signal (`splice`)
 - **Ticket** : #4

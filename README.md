@@ -4,7 +4,7 @@ Angular 22 lab: the SimpleTask application shipped with **8 deliberate bugs** (3
 4 silent/logic bugs). Each one was reproduced, located, understood, fixed and verified, with one commit per bug.
 
 - `RAPPORT.md` — the investigation report (in French): error table, one sheet per bug, answers to the questions.
-- `captures/` — terminal errors, console error, diagnostics, the fixed app and the final `ng build`.
+- `captures/` — terminal errors, console error, breakpoint state, diagnostics, the fixed app and the final `ng build`.
 - `git log --oneline` — the initial buggy state followed by one commit per fixed bug.
 
 ```bash

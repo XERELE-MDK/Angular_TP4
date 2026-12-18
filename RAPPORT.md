@@ -72,7 +72,7 @@ positions.
   (exemple 1 du message).
 - **Prévention** : une erreur de console n'est jamais « sans importance » ; ne livrer qu'avec une console propre.
 
-Capture : `captures/2-erreur-console-NG01352.png`. Les deux corrections proposées par le message : (1) ajouter `name="…"` ;
+Captures : `captures/2b-console-NG01352.png` (console de Firefox, erreur `NG01352` après clic sur « Ajouter une tâche ») et `captures/2-erreur-console-NG01352.png` (texte de l'erreur avec la pile d'appels). Les deux corrections proposées par le message : (1) ajouter `name="…"` ;
 (2) `[ngModelOptions]="{standalone: true}"`.
 
 ### Bug n° 5 — Le `userId` reçoit le nom de l'utilisateur

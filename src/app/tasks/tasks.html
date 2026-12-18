@@ -1,5 +1,5 @@
 @if (isAddingTask()) {
-  <app-new-task [userId]="name()" (close)="onCloseAddTask()" />
+  <app-new-task [userId]="userId()" (close)="onCloseAddTask()" />
 }
 
 <section id="tasks">

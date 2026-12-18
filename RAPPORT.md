@@ -6,7 +6,8 @@ Méthode appliquée à chaque bug : **reproduire → localiser → comprendre �
 > **Note sur les outils.** Les erreurs du terminal et de la console ont été lues telles quelles. Pour les tickets #3 et #4,
 > l'enquête a été menée avec le débogueur de la console (`localStorage`, `ng.getComponent(...)`), qui donne les mêmes
 > informations que le panneau *Scope* et qu'Angular DevTools (voir les captures `captures/3-…` et `captures/4-…`).
-> L'arrêt du ticket #3 est un vrai arrêt du débogueur du navigateur, lu par programme (pas une capture de l'interface DevTools) ;
+> Les captures des tickets #2, #3 et #4 sont de vraies captures des outils de développement du navigateur (console, Sources, Angular DevTools) ;
+> les versions « texte rendu en image » (`2-`, `3-`, `3b-`, `4-`) sont conservées comme équivalents lisibles ;
 > pour le ticket #4, la capture d'Angular DevTools (Firefox) est fournie, complétée par l'équivalent console `ng.getComponent`.
 
 ## 5.1 — Tableau des messages du compilateur (4 blocs : 3 erreurs, 1 avertissement)
@@ -89,7 +90,7 @@ Captures : `captures/2b-console-NG01352.png` (console de Firefox, erreur `NG0135
   (`userName` / `userId`).
 
 Constat avant correction (`captures/3-ticket3-userId-dans-localStorage.png`) : la tâche stockée a `userId = "Fatimetou Ahmed"`,
-les autres `'u1'`, `'u3'`. Arrêt dans `addTask` (`captures/3b-ticket3-point-arret-userId.png`) : variables et pile d'appels
+les autres `'u1'`, `'u3'`. Arrêt sur point d'arrêt dans `addTask` (`captures/3c-point-arret-userId.png`, onglet Sources du navigateur : `tasks.service.ts` ligne 24, Scope `userId: "Fatimetou Ahmed"`, Call Stack `addTask` ← `onSubmit`) ; équivalent lu par programme : `captures/3b-ticket3-point-arret-userId.png` : variables et pile d'appels
 lues sur un vrai arrêt du débogueur du navigateur (instruction `debugger;` dans une copie jetable du code bogué, jamais
 commitée) : `userId = "Fatimetou Ahmed"`, appelant `onSubmit` de `NewTask`.
 

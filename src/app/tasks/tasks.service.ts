@@ -33,8 +33,7 @@ export class TasksService {
   }
 
   removeTask(id: string) {
-    const index = this.tasks().findIndex((task) => task.id === id);
-    this.tasks().splice(index, 1);
+    this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
     this.save();
   }
 

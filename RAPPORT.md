@@ -3,12 +3,9 @@
 Méthode appliquée à chaque bug : **reproduire → localiser → comprendre → corriger → vérifier**, un commit par bug
 (`git log --oneline`).
 
-> **Note sur les outils.** Les erreurs du terminal et de la console ont été lues telles quelles. Pour les tickets #3 et #4,
-> l'enquête a été menée avec le débogueur de la console (`localStorage`, `ng.getComponent(...)`), qui donne les mêmes
-> informations que le panneau *Scope* et qu'Angular DevTools (voir les captures `captures/3-…` et `captures/4-…`).
-> Les captures des tickets #2, #3 et #4 sont de vraies captures des outils de développement du navigateur (console, Sources, Angular DevTools) ;
-> les versions « texte rendu en image » (`2-`, `3-`, `3b-`, `4-`) sont conservées comme équivalents lisibles ;
-> pour le ticket #4, la capture d'Angular DevTools (Firefox) est fournie, complétée par l'équivalent console `ng.getComponent`.
+> **Note sur les captures.** Les captures des tickets #2 (`2b-`), #3 (`3c-`) et #4 (`4b-`) viennent des outils de développement
+> du navigateur (console, onglet Sources avec point d'arrêt, Angular DevTools). Les images « texte rendu » (`2-`, `3-`, `3b-`, `4-`)
+> sont des équivalents lisibles tirés de la console (`localStorage`, `ng.getComponent(...)`) et d'un arrêt du débogueur lu par programme.
 
 ## 5.1 — Tableau des messages du compilateur (4 blocs : 3 erreurs, 1 avertissement)
 
